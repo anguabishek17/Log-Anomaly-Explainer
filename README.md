@@ -1,210 +1,168 @@
+<div align="center">
+
 # 🚀 Log File Anomaly Explainer
 
-An AI-powered observability platform that detects anomalies in system logs, identifies root causes, and provides intelligent explanations using Retrieval-Augmented Generation (RAG) and Google Gemini AI.
+### AI-Powered Root Cause Analysis for Intelligent Log Monitoring
+
+Detect • Analyze • Explain • Resolve
+
+![React](https://img.shields.io/badge/React-19-blue?logo=react)
+![FastAPI](https://img.shields.io/badge/FastAPI-Python-green?logo=fastapi)
+![Gemini](https://img.shields.io/badge/Google-Gemini-blue?logo=google)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-blue?logo=postgresql)
+![ChromaDB](https://img.shields.io/badge/VectorDB-ChromaDB-purple)
+
+</div>
 
 ---
 
 # 📖 Overview
 
-Log File Anomaly Explainer is an intelligent observability platform designed to assist DevOps and Site Reliability Engineering (SRE) teams in identifying, analyzing, and resolving system anomalies. The platform combines anomaly detection, Retrieval-Augmented Generation (RAG), semantic search, and Large Language Models (LLMs) to transform raw log files into actionable root-cause explanations and remediation guidance.
+**Log File Anomaly Explainer** is an AI-powered observability platform that transforms raw application logs into meaningful insights. By combining **Machine Learning**, **Retrieval-Augmented Generation (RAG)**, **Vector Search**, and **Google Gemini**, the platform automatically detects anomalies, identifies root causes, retrieves similar historical incidents, and generates actionable remediation recommendations.
+
+Designed for **DevOps**, **Site Reliability Engineering (SRE)**, and **Cloud Infrastructure Teams**, the platform significantly reduces incident investigation time and improves operational efficiency.
 
 ---
 
-# ✨ Features
+# ✨ Core Features
 
-- 📡 Real-time Log Monitoring
-- 🤖 AI-Powered Root Cause Analysis
-- 🧠 Retrieval-Augmented Generation (RAG)
-- 🔍 Semantic Search with Vector Embeddings
-- 📈 Intelligent Anomaly Detection
-- 🔗 Causal Dependency Analysis
-- 📂 Historical Incident Repository
-- 📊 Interactive Analytics Dashboard
-- 📑 Automated Remediation Suggestions
-- 👍 Engineer Feedback & Continuous Learning
-- 📤 Log File Upload & Processing
-- 🔒 Secure Authentication & Authorization
+| Feature | Description |
+|----------|-------------|
+| 📡 Real-Time Log Monitoring | Continuously analyzes incoming application logs |
+| 🤖 AI Root Cause Analysis | Generates human-readable explanations using Gemini |
+| 🧠 RAG Pipeline | Retrieves historical incidents before generating responses |
+| 🔍 Semantic Search | Finds similar incidents using vector embeddings |
+| 📈 Intelligent Anomaly Detection | Detects abnormal log behavior automatically |
+| 📂 Historical Incident Repository | Stores previous incidents for future retrieval |
+| 📑 Automated Remediation | Suggests troubleshooting steps |
+| 📊 Interactive Dashboard | Visual analytics and monitoring |
+| 👍 Engineer Feedback | Improves explanation quality over time |
 
 ---
 
 # 🏗️ System Architecture
 
-- **Frontend:** React, TypeScript, Tailwind CSS
-- **Backend:** FastAPI (Python)
-- **AI Engine:** Google Gemini + LangChain
-- **Vector Database:** ChromaDB
-- **Database:** PostgreSQL
-- **Detection Engine:** Drain3 & Isolation Forest
-- **Deployment:** Docker & GitHub Actions
-
----
-
-# 🛠️ Technology Stack
-
-### Frontend
-
-- React
-- TypeScript
-- Tailwind CSS
-- React Router
-- TanStack Query
-- Recharts
-- React Flow
-
-### Backend
-
-- FastAPI
-- Python
-- REST API
-
-### Artificial Intelligence
-
-- Google Gemini
-- LangChain
-- Sentence Transformers
-- Retrieval-Augmented Generation (RAG)
-
-### Database
-
-- PostgreSQL
-- ChromaDB
-
-### Machine Learning
-
-- Drain3
-- Isolation Forest
-
----
-
-# 📁 Project Structure
-
-```text
-src/
-│
-├── components/
-├── pages/
-├── services/
-├── hooks/
-├── context/
-├── api/
-├── utils/
-├── assets/
-└── App.tsx
-```
+| Layer | Technologies |
+|---------|-------------|
+| **Frontend** | React, TypeScript, Tailwind CSS |
+| **Backend** | FastAPI, Python |
+| **Artificial Intelligence** | Google Gemini, LangChain |
+| **Vector Search** | ChromaDB |
+| **Database** | PostgreSQL |
+| **Anomaly Detection** | Drain3, Isolation Forest |
+| **Visualization** | React Flow, Recharts |
 
 ---
 
 # 🔄 System Workflow
 
 ```text
-                    ┌─────────────────────┐
-                    │   Log File Upload   │
-                    └──────────┬──────────┘
-                               │
-                               ▼
-                 ┌──────────────────────────┐
-                 │ Log Parsing & Processing │
-                 └──────────┬───────────────┘
-                            │
-                            ▼
-               ┌────────────────────────────┐
-               │ Template Mining (Drain3)   │
-               └──────────┬─────────────────┘
-                          │
-                          ▼
-            ┌────────────────────────────────┐
-            │ AI Anomaly Detection Engine     │
-            │ (Isolation Forest)             │
-            └──────────┬─────────────────────┘
-                       │
-                       ▼
-         ┌────────────────────────────────────┐
-         │ Vector Search & Historical Retrieval│
-         │           (ChromaDB)               │
-         └──────────┬─────────────────────────┘
-                    │
-                    ▼
-      ┌────────────────────────────────────────┐
-      │ Google Gemini + RAG Explanation Engine │
-      └──────────┬─────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           LOG FILE ANOMALY EXPLAINER                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+        📄 Upload Log File
                  │
                  ▼
-      ┌────────────────────────────────────────┐
-      │ Root Cause & Remediation Suggestions   │
-      └──────────┬─────────────────────────────┘
+┌──────────────────────────────────────────────┐
+│        Log Parsing & Preprocessing           │
+└──────────────────────────────────────────────┘
                  │
                  ▼
-      ┌────────────────────────────────────────┐
-      │ Interactive Dashboard & Analytics      │
-      └──────────┬─────────────────────────────┘
+┌──────────────────────────────────────────────┐
+│      Template Mining (Drain3 Engine)         │
+└──────────────────────────────────────────────┘
                  │
                  ▼
-      ┌────────────────────────────────────────┐
-      │ Engineer Feedback & Continuous Learning│
-      └────────────────────────────────────────┘
+┌──────────────────────────────────────────────┐
+│ AI-Based Anomaly Detection (Isolation Forest)│
+└──────────────────────────────────────────────┘
+                 │
+        ┌────────┴────────┐
+        │                 │
+        ▼                 ▼
+┌──────────────────┐  ┌─────────────────────────┐
+│ Generate Vector  │  │ Retrieve Similar        │
+│ Embeddings       │  │ Historical Incidents    │
+└──────────────────┘  └─────────────────────────┘
+        │                 │
+        └────────┬────────┘
+                 ▼
+┌──────────────────────────────────────────────┐
+│     Retrieval-Augmented Generation (RAG)     │
+└──────────────────────────────────────────────┘
+                 │
+                 ▼
+┌──────────────────────────────────────────────┐
+│ Google Gemini AI Root Cause Explanation      │
+└──────────────────────────────────────────────┘
+                 │
+                 ▼
+┌──────────────────────────────────────────────┐
+│  Suggested Fixes & Remediation Recommendations│
+└──────────────────────────────────────────────┘
+                 │
+                 ▼
+┌──────────────────────────────────────────────┐
+│ Dashboard • Reports • Engineer Feedback      │
+└──────────────────────────────────────────────┘
 ```
 
 ---
 
 # 📊 Dashboard Modules
 
-- 📌 Admin Dashboard
-- 📜 Active Logs
-- 🚨 Anomalies & Incidents
-- 🤖 AI Causal Explanations
-- 📚 Historical Incidents
-- 👥 Users & Feedback
-- 📈 Analytics & Reports
+| Module | Purpose |
+|----------|---------|
+| 🏠 Dashboard | System overview and analytics |
+| 📜 Active Logs | Monitor uploaded log files |
+| 🚨 Anomalies | View detected anomalies |
+| 🤖 AI Causal Explanations | AI-generated incident explanations |
+| 📚 Historical Incidents | Search previous incidents |
+| 👥 Users & Feedback | Engineer feedback management |
+| 📈 Analytics | Performance metrics and reports |
 
 ---
 
-# 🎯 Key Capabilities
+# 📂 Project Structure
 
-- AI-powered anomaly detection
-- Intelligent root-cause explanation
-- Historical incident retrieval
-- Semantic vector search
-- Interactive analytics dashboard
-- Automated remediation suggestions
-- Continuous learning through engineer feedback
-- Reduced Mean Time To Resolution (MTTR)
-
----
-
-# 📷 Screenshots
-
-> Add screenshots of the following modules:
-
-- Login Page
-- Dashboard
-- Active Logs
-- AI Causal Explanations
-- Historical Incidents
-- Analytics Dashboard
+```text
+src
+│
+├── assets
+├── components
+├── context
+├── hooks
+├── pages
+├── services
+├── utils
+├── api
+└── App.tsx
+```
 
 ---
 
 # 🚀 Installation
 
-Clone the repository
+### Clone Repository
 
 ```bash
 git clone https://github.com/yourusername/log-file-anomaly-explainer.git
 ```
 
-Install dependencies
+### Install Dependencies
 
 ```bash
 npm install
 ```
 
-Run Frontend
+### Start Frontend
 
 ```bash
 npm run dev
 ```
 
-Run Backend
+### Start Backend
 
 ```bash
 uvicorn main:app --reload
@@ -212,25 +170,34 @@ uvicorn main:app --reload
 
 ---
 
-# 🚀 Future Enhancements
+# 🎯 Key Benefits
 
-- Kubernetes Integration
-- Kafka Live Streaming
-- Prometheus Monitoring
-- Grafana Visualization
-- Slack / Microsoft Teams Integration
-- Predictive Incident Forecasting
-- Auto Incident Ticket Creation
-- Multi-LLM Support
+- ✅ Faster Root Cause Analysis
+- ✅ Reduced Mean Time To Resolution (MTTR)
+- ✅ AI-Powered Incident Investigation
+- ✅ Historical Knowledge Retrieval
+- ✅ Intelligent Semantic Search
+- ✅ Automated Troubleshooting Suggestions
+- ✅ Continuous Learning through Engineer Feedback
 
 ---
 
-# 💼 Applications
+# 🔮 Future Scope
 
-- DevOps Monitoring
-- Site Reliability Engineering (SRE)
-- Cloud Infrastructure Monitoring
-- Enterprise IT Operations
-- Microservices Observability
-- AI-Powered Log Analytics
-- Cybersecurity Monitoring
+- Kubernetes Monitoring
+- Kafka Log Streaming
+- Grafana Integration
+- Prometheus Metrics
+- Slack & Microsoft Teams Alerts
+- Predictive Incident Forecasting
+- Multi-LLM Support
+- Auto Incident Ticket Generation
+
+---
+
+
+<div align="center">
+
+### ⭐ Intelligent Log Analysis • AI-Powered Insights • Faster Incident Resolution ⭐
+
+</div>
