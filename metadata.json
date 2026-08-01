@@ -1,0 +1,6 @@
+{
+  "name": "Log File Anomaly Explainer",
+  "description": "Enterprise-Grade AI-Powered Log File Anomaly Explainer & Causal Root Cause Analysis Platform",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
