@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/reac
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { LoginPage } from './components/auth/LoginPage';
 import { RegisterPage } from './components/auth/RegisterPage';
+import { LandingPage } from './components/home/LandingPage';
 import { Header } from './components/layout/Header';
 import { Sidebar, NavTab } from './components/layout/Sidebar';
 import { OverviewDashboard } from './components/dashboard/OverviewDashboard';
@@ -44,7 +45,7 @@ function MainAppContent() {
 
   const [incidents, setIncidents] = useState<AnomalyIncident[]>([]);
   const [logs, setLogs] = useState<LogEntry[]>([]);
-  const [authScreen, setAuthScreen] = useState<'login' | 'register'>('login');
+  const [authScreen, setAuthScreen] = useState<'landing' | 'login' | 'register'>('landing');
 
   // Load initial incidents and logs
   useEffect(() => {
@@ -75,6 +76,9 @@ function MainAppContent() {
   }
 
   if (!isAuthenticated) {
+    if (authScreen === 'landing') {
+      return <LandingPage onLaunch={() => setAuthScreen('login')} />;
+    }
     if (authScreen === 'register') {
       return <RegisterPage onBackToLogin={() => setAuthScreen('login')} />;
     }
