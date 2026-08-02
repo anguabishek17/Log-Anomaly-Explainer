@@ -43,7 +43,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     api.get('/auth/me')
       .then((res) => {
         if (res.data.user) {
-          setUser(data.user);
+          setUser(res.data.user);
         } else {
           setUser(null);
         }
