@@ -1,5 +1,6 @@
 import React from 'react';
 import { useAuth, defaultUsers } from '../../contexts/AuthContext';
+import { useUIStore } from '../../store/uiStore';
 import { 
   Activity, 
   Cpu, 
@@ -9,7 +10,8 @@ import {
   ShieldCheck, 
   ChevronDown,
   Sparkles,
-  Server
+  Server,
+  Menu
 } from 'lucide-react';
 
 interface HeaderProps {
@@ -21,13 +23,20 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ onOpenUploadModal, onOpenSearch, activeIncidentsCount }) => {
   const { user, switchRole } = useAuth();
   const [showRoleDropdown, setShowRoleDropdown] = React.useState(false);
+  const { isSidebarOpen, setIsSidebarOpen } = useUIStore();
 
   return (
-    <header className="h-14 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-slate-800 text-slate-100 px-6 flex items-center justify-between sticky top-0 z-40">
+    <header className="h-14 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-slate-800 text-slate-100 px-4 md:px-6 flex items-center justify-between sticky top-0 z-40">
       {/* Left: Branding & Status Tickers */}
-      <div className="flex items-center space-x-6">
+      <div className="flex items-center space-x-3 md:space-x-6">
+        <button
+          onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+          className="md:hidden p-2 -ml-2 text-slate-400 hover:text-slate-200"
+        >
+          <Menu className="w-5 h-5" />
+        </button>
         <div className="flex items-center space-x-3">
-          <div className="w-8 h-8 rounded-lg bg-cyan-500 flex items-center justify-center text-slate-950 font-bold shadow-lg shadow-cyan-500/20 ring-1 ring-cyan-400/40">
+          <div className="hidden sm:flex w-8 h-8 rounded-lg bg-cyan-500 items-center justify-center text-slate-950 font-bold shadow-lg shadow-cyan-500/20 ring-1 ring-cyan-400/40">
             <Activity className="w-4 h-4 text-slate-950" />
           </div>
           <div>
@@ -40,12 +49,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUploadModal, onOpenSearch,
               </span>
             </div>
             <p className="text-[11px] text-slate-500 flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 text-cyan-400 font-medium">
+              <span className="hidden sm:inline-flex items-center gap-1 text-cyan-400 font-medium">
                 <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping inline-block" />
                 Kafka Stream: 2,450 logs/s
               </span>
-              <span>•</span>
-              <span className="inline-flex items-center gap-1 text-slate-400">
+              <span className="hidden sm:inline text-slate-600">|</span>
+              <span className="hidden md:flex items-center gap-1 text-slate-400">
                 <Sparkles className="w-3 h-3 text-amber-400" />
                 Gemini RAG Active
               </span>
@@ -62,44 +71,47 @@ export const Header: React.FC<HeaderProps> = ({ onOpenUploadModal, onOpenSearch,
             <span className="font-bold font-mono uppercase text-[11px]">{activeIncidentsCount} ACTIVE ANOMALIES</span>
           </div>
         )}
+      </div>
 
+      {/* Right: Actions & User */}
+      <div className="flex items-center space-x-2 md:space-x-4">
+        {/* Search */}
         <button
           onClick={onOpenSearch}
-          className="bg-[#050505] hover:bg-slate-900 border border-slate-800 text-slate-400 text-xs px-3 py-1.5 rounded-lg flex items-center space-x-2 transition-colors cursor-pointer"
+          className="flex items-center space-x-2 bg-slate-900 border border-slate-700 hover:bg-slate-800 hover:border-slate-600 transition-colors px-2 md:px-3 py-1.5 rounded-lg text-slate-400 cursor-text"
         >
-          <Search className="w-3.5 h-3.5 text-slate-500" />
-          <span>Search logs, trace IDs, templates...</span>
-          <kbd className="bg-slate-900 border border-slate-800 text-[10px] px-1.5 py-0.5 rounded text-slate-400 font-mono">
+          <Search className="w-4 h-4 text-slate-500" />
+          <span className="text-[11px] hidden sm:inline">Search logs, anomalies, traces...</span>
+          <kbd className="hidden sm:flex items-center space-x-1 ml-4 text-[10px] font-bold text-slate-500 bg-slate-950 px-1.5 py-0.5 rounded border border-slate-800 font-mono">
             ⌘K
           </kbd>
         </button>
 
-        <button
+        <button 
           onClick={onOpenUploadModal}
-          className="bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold px-3 py-1 rounded transition-all cursor-pointer shadow-sm shadow-cyan-500/20"
+          className="hidden md:flex items-center space-x-2 bg-cyan-600 hover:bg-cyan-500 text-white transition-colors px-3 py-1.5 rounded-lg font-bold shadow-lg shadow-cyan-900/30 text-xs"
         >
           <div className="flex items-center space-x-1">
             <UploadCloud className="w-3.5 h-3.5" />
             <span>Upload Logs</span>
           </div>
         </button>
-      </div>
 
-      {/* Right: User Role & Profile Switcher */}
-      <div className="flex items-center space-x-4">
+        {/* User Role & Profile Switcher */}
         <div className="relative">
           <button
             onClick={() => setShowRoleDropdown(!showRoleDropdown)}
             className="flex items-center space-x-2 bg-[#050505] hover:bg-slate-900 border border-slate-800 p-1 pr-2.5 rounded-lg transition-all cursor-pointer"
           >
-            <img
-              src={user?.avatar}
-              alt={user?.name}
-              className="w-6 h-6 rounded object-cover ring-1 ring-cyan-500/40"
-            />
-            <div className="text-left hidden sm:block">
-              <div className="text-xs font-medium text-slate-300 leading-tight">{user?.name}</div>
+            <div className="hidden md:flex flex-col text-right">
+                <span className="text-[11px] font-bold leading-none text-slate-300">{user?.name}</span>
+                <span className="text-[10px] text-slate-500 font-mono mt-0.5">{user?.role}</span>
             </div>
+            <img 
+                src={user?.avatar} 
+                alt="Profile" 
+                className="w-7 h-7 md:w-8 md:h-8 rounded-lg object-cover ring-2 ring-slate-800"
+            />
             <ChevronDown className="w-3 h-3 text-slate-500" />
           </button>
 

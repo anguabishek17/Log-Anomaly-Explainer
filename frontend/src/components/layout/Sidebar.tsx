@@ -21,9 +21,11 @@ interface SidebarProps {
   activeTab: NavTab;
   setActiveTab: (tab: NavTab) => void;
   activeIncidentsCount: number;
+  isOpen: boolean;
+  setIsOpen: (isOpen: boolean) => void;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, activeIncidentsCount }) => {
+export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, activeIncidentsCount, isOpen, setIsOpen }) => {
   const { logout } = useAuth();
 
   const navItems = [
@@ -74,7 +76,21 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, activ
   ];
 
   return (
-    <aside className="w-64 bg-[#0a0a0a] border-r border-slate-800 text-slate-300 flex flex-col justify-between shrink-0 select-none">
+    <>
+      {/* Mobile Backdrop */}
+      {isOpen && (
+        <div 
+          className="fixed inset-0 bg-black/60 z-40 md:hidden backdrop-blur-sm"
+          onClick={() => setIsOpen(false)}
+        />
+      )}
+      
+      <aside className={`
+        fixed inset-y-0 left-0 z-50 w-64 bg-[#0a0a0a] border-r border-slate-800 text-slate-300 flex flex-col justify-between shrink-0 select-none
+        transform transition-transform duration-300 ease-in-out
+        md:relative md:translate-x-0
+        ${isOpen ? 'translate-x-0' : '-translate-x-full'}
+      `}>
       <div className="p-4 space-y-6">
         {/* Navigation Category Header */}
         <div>
@@ -91,7 +107,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, activ
               return (
                 <button
                   key={item.id}
-                  onClick={() => setActiveTab(item.id)}
+                  onClick={() => {
+                    setActiveTab(item.id);
+                    if (window.innerWidth < 768) setIsOpen(false);
+                  }}
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                     isActive
                       ? 'bg-cyan-950/60 text-cyan-300 font-semibold border border-cyan-800/80 shadow-sm shadow-cyan-950/50'
@@ -168,5 +187,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, activ
         </div>
       </div>
     </aside>
+    </>
   );
 };

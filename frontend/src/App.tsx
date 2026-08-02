@@ -36,6 +36,8 @@ function MainAppContent() {
   const {
     activeTab,
     setActiveTab,
+    isSidebarOpen,
+    setIsSidebarOpen,
     isUploadModalOpen,
     setIsUploadModalOpen,
     isSearchModalOpen,
@@ -108,6 +110,8 @@ function MainAppContent() {
           activeTab={activeTab}
           setActiveTab={setActiveTab}
           activeIncidentsCount={activeIncidentsCount}
+          isOpen={isSidebarOpen}
+          setIsOpen={setIsSidebarOpen}
         />
 
         {/* Main Content Stage */}

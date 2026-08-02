@@ -90,7 +90,7 @@ export const CausalGraphPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex items-center space-x-2 text-xs font-mono">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 text-xs font-mono w-full md:w-auto">
           <span className="text-slate-400">Select Incident Topology:</span>
           <select
             value={selectedIncidentId}

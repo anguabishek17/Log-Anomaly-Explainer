@@ -175,9 +175,9 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onSelectIn
   return (
     <div className="p-6 space-y-6 max-w-7xl mx-auto">
       {/* Top Banner / Cluster Status Ticker */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#0a0a0a] border border-slate-800 p-5 rounded-xl shadow-xl">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-[#0a0a0a] border border-slate-800 p-5 rounded-xl shadow-xl">
         <div>
-          <h2 className="text-base font-bold text-slate-100 flex items-center gap-2">
+          <h2 className="text-base font-bold text-slate-100 flex flex-wrap items-center gap-2">
             <span>Admin Observability Dashboard</span>
             <span className="text-[10px] bg-cyan-950 text-cyan-400 font-mono px-2 py-0.5 rounded border border-cyan-800 tracking-wider">
               CLUSTER: PROD-US-EAST

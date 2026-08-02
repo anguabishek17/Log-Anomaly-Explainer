@@ -85,24 +85,26 @@ export const LiveLogStreamView: React.FC<LiveLogStreamViewProps> = ({ onOpenUplo
   return (
     <div className="p-6 space-y-4 max-w-7xl mx-auto flex flex-col h-[calc(100vh-5rem)]">
       {/* Control Bar */}
-      <div className="bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow-xl flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 shrink-0">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-xl shrink-0">
         <div className="flex items-center space-x-3">
-          <div className="w-9 h-9 rounded-xl bg-cyan-950 border border-cyan-800/50 flex items-center justify-center text-cyan-400">
+          <div className="w-10 h-10 rounded-xl bg-cyan-950 border border-cyan-800/60 flex items-center justify-center text-cyan-400">
             <Terminal className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="font-bold text-slate-100 text-base flex items-center gap-2">
-              <span>Live Distributed Log Terminal</span>
-              <span className={`w-2.5 h-2.5 rounded-full inline-block ${isStreaming ? 'bg-emerald-400 animate-ping' : 'bg-amber-400'}`} />
+            <h2 className="font-bold text-slate-100 text-base flex flex-wrap items-center gap-2">
+              <span>Live Telemetry Stream</span>
+              <span className="text-[10px] bg-emerald-950/60 text-emerald-400 border border-emerald-800/60 px-2 py-0.5 rounded font-mono flex items-center gap-1 tracking-wider">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                CONNECTED
+              </span>
             </h2>
             <p className="text-xs text-slate-400">
-              Drain3 pattern mining & Isolation Forest real-time score evaluation
+              Raw logs parsed via Drain3 template mining in real-time.
             </p>
           </div>
         </div>
 
-        {/* Action Controls */}
-        <div className="flex items-center space-x-3 flex-wrap gap-y-2">
+        <div className="flex flex-wrap items-center gap-3">
           <button
             onClick={() => setIsStreaming(!isStreaming)}
             className={`px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2 transition-all cursor-pointer ${
@@ -159,10 +161,10 @@ export const LiveLogStreamView: React.FC<LiveLogStreamViewProps> = ({ onOpenUplo
       </div>
 
       {/* Filter Toolbar */}
-      <div className="bg-slate-900/80 border border-slate-800 p-3 rounded-xl flex flex-col md:flex-row items-center justify-between gap-3 shrink-0 text-xs">
-        <div className="flex items-center space-x-3 w-full md:w-auto">
+      <div className="bg-slate-900/80 border border-slate-800 p-3 rounded-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 shrink-0 text-xs">
+        <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
           {/* Search */}
-          <div className="relative w-full md:w-64">
+          <div className="relative w-full sm:w-64">
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
             <input
               type="text"

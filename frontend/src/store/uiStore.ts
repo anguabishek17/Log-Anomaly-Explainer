@@ -13,6 +13,8 @@ export interface ToastMessage {
 interface UIState {
   activeTab: NavTab;
   setActiveTab: (tab: NavTab) => void;
+  isSidebarOpen: boolean;
+  setIsSidebarOpen: (open: boolean) => void;
   isUploadModalOpen: boolean;
   setIsUploadModalOpen: (open: boolean) => void;
   isSearchModalOpen: boolean;
@@ -29,6 +31,8 @@ interface UIState {
 export const useUIStore = create<UIState>((set) => ({
   activeTab: 'dashboard',
   setActiveTab: (tab) => set({ activeTab: tab }),
+  isSidebarOpen: false,
+  setIsSidebarOpen: (open) => set({ isSidebarOpen: open }),
   isUploadModalOpen: false,
   setIsUploadModalOpen: (open) => set({ isUploadModalOpen: open }),
   isSearchModalOpen: false,
