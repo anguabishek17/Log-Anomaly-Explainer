@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import api from '../../services/api';
 import { Sliders, Save, CheckCircle2, ShieldAlert, Cpu, Database, Server } from 'lucide-react';
 import { AnomalyThresholds } from '../../types';
 
@@ -13,8 +14,8 @@ export const AdminConfigPage: React.FC = () => {
   const [isSaved, setIsSaved] = useState<boolean>(false);
 
   useEffect(() => {
-    fetch('/api/admin/metrics')
-      .then(res => res.json())
+    api.get('/admin/metrics')
+      .then(res => res.data)
       .then(data => {
         if (data.thresholds) setThresholds(data.thresholds);
       });
@@ -22,12 +23,8 @@ export const AdminConfigPage: React.FC = () => {
 
   const handleSave = async () => {
     try {
-      const res = await fetch('/api/admin/thresholds', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(thresholds),
-      });
-      const data = await res.json();
+      const res = await api.patch('/admin/thresholds', thresholds);
+      const data = res.data;
       if (data.success) {
         setIsSaved(true);
         setTimeout(() => setIsSaved(false), 3000);

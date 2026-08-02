@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import api from '../../services/api';
 import { BookOpen, Search, ExternalLink, Tag, Sparkles, AlertCircle, RefreshCw } from 'lucide-react';
 import { RAGMatch } from '../../types';
 import { useQuery } from '@tanstack/react-query';
@@ -13,12 +14,8 @@ export const KnowledgeBasePage: React.FC = () => {
     queryKey: ['historicalKnowledge', appliedQuery],
     queryFn: async () => {
       const url = appliedQuery ? `/api/historical?q=${encodeURIComponent(appliedQuery)}` : '/api/historical';
-      const res = await fetch(url);
-      if (!res.ok) {
-        throw new Error(`API Error: ${res.status}`);
-      }
-      const json = await res.json();
-      return (json.matches || []) as RAGMatch[];
+      const res = await api.get(url);
+      return (res.data.matches || []) as RAGMatch[];
     },
     staleTime: 1000 * 60 * 5, // 5 minutes
   });

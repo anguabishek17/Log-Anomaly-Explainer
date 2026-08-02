@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import api from '../services/api';
 import { User } from '../types';
 
 export interface RegisterData {
@@ -39,15 +40,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
 
     setIsLoading(true);
-    fetch('/api/auth/me', {
-      headers: { Authorization: `Bearer ${token}` },
-    })
+    api.get('/auth/me')
       .then((res) => {
-        if (!res.ok) throw new Error('Token expired or invalid');
-        return res.json();
-      })
-      .then((data) => {
-        if (data.user) {
+        if (res.data.user) {
           setUser(data.user);
         } else {
           setUser(null);
@@ -67,20 +62,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const login = async (email: string, password?: string, role?: string) => {
     setIsLoading(true);
     try {
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password, role }),
-      });
-
-      if (!res.ok) {
-        const errorData = await res.json().catch(() => ({}));
-        const err = new Error(errorData.error || 'Login failed') as any;
-        err.status = res.status;
-        throw err;
-      }
-
-      const data = await res.json();
+      const res = await api.post('/auth/login', { email, password, role });
+      
+      const data = res.data;
       if (data.token) {
         setToken(data.token);
         localStorage.setItem('token', data.token);
@@ -94,20 +78,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const register = async (registerData: RegisterData) => {
     setIsLoading(true);
     try {
-      const res = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(registerData),
-      });
+      const res = await api.post('/auth/register', registerData);
 
-      if (!res.ok) {
-        const errorData = await res.json().catch(() => ({}));
-        const err = new Error(errorData.error || 'Registration failed') as any;
-        err.status = res.status;
-        throw err;
-      }
-
-      const resData = await res.json();
+      const resData = res.data;
       if (resData.token) {
         setToken(resData.token);
         localStorage.setItem('token', resData.token);

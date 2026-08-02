@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { CausalGraphViewer } from './CausalGraphViewer';
+import api from '../../services/api';
 import { Network, Cpu, Database, Server, Layers, HardDrive, RefreshCw } from 'lucide-react';
 import { AnomalyIncident } from '../../types';
 
@@ -53,11 +54,10 @@ export const CausalGraphPage: React.FC = () => {
 
   useEffect(() => {
     setIsLoading(true);
-    fetch('/api/incidents')
-      .then(res => res.json())
-      .then(data => {
-        if (data.incidents && Array.isArray(data.incidents) && data.incidents.length > 0) {
-          const validIncidents = data.incidents.filter(Boolean);
+    api.get('/incidents')
+      .then(res => {
+        if (res.data.incidents && res.data.incidents.length > 0) {
+          const validIncidents = res.data.incidents.filter(Boolean);
           if (validIncidents.length > 0) {
             setIncidents(validIncidents);
             setSelectedIncidentId(validIncidents[0].id || defaultFallbackIncident.id);

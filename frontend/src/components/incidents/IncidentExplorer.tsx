@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import api from '../../services/api';
 import { 
   AlertTriangle, 
   Search, 
@@ -23,10 +24,9 @@ export const IncidentExplorer: React.FC = () => {
 
   const fetchIncidents = () => {
     setIsLoading(true);
-    fetch('/api/incidents')
-      .then(res => res.json())
-      .then(data => {
-        if (data.incidents) setIncidents(data.incidents);
+    api.get('/incidents')
+      .then(res => {
+        if (res.data.incidents) setIncidents(res.data.incidents);
       })
       .catch(err => console.error('Error fetching incidents:', err))
       .finally(() => setIsLoading(false));

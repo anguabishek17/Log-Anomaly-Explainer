@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import api from '../../services/api';
 import { 
   AlertTriangle, 
   Sparkles, 
@@ -66,8 +67,8 @@ export const IncidentDetailView: React.FC<IncidentDetailViewProps> = ({
   const handleTriggerGeminiRAG = async () => {
     setIsExplaining(true);
     try {
-      const res = await fetch(`/api/incidents/${incident.id}/explain`, { method: 'POST' });
-      const data = await res.json();
+      const res = await api.post(`/incidents/${incident.id}/explain`);
+      const data = res.data;
       if (data.explanation) {
         setExplanation(data.explanation);
         onUpdateIncident({ ...incident, explanation: data.explanation });
@@ -92,24 +93,13 @@ export const IncidentDetailView: React.FC<IncidentDetailViewProps> = ({
   const handleSubmitFeedback = async () => {
     if (!rating) return;
     try {
-      const res = await fetch(`/api/incidents/${incident.id}/feedback`, {
-        method: 'POST',
-        headers: { 
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
-        body: JSON.stringify({
-          rating,
-          correctedRootCause: correctedCause,
-          comments: feedbackComment,
-        }),
+      const res = await api.post(`/incidents/${incident.id}/feedback`, {
+        rating,
+        correctedRootCause: correctedCause,
+        comments: feedbackComment,
       });
       
-      if (!res.ok) {
-        throw new Error(`API Error: ${res.status}`);
-      }
-      
-      const data = await res.json();
+      const data = res.data;
       if (data.success) {
         setFeedbackSubmitted(true);
         setFeedbackComment('');

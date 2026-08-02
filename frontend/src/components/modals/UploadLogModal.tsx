@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import api from '../../services/api';
 import { UploadCloud, FileText, CheckCircle2, AlertTriangle, X, Loader2, ArrowRight } from 'lucide-react';
 import { AnomalyIncident, LogEntry } from '../../types';
 
@@ -73,12 +74,8 @@ export const UploadLogModal: React.FC<UploadLogModalProps> = ({
     setIsUploading(true);
 
     try {
-      const res = await fetch('/api/logs/upload', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fileContent, fileName }),
-      });
-      const data = await res.json();
+      const res = await api.post('/logs/upload', { fileContent, fileName });
+      const data = res.data;
       setUploadResult(data);
       onUploadSuccess(data);
     } catch (err) {

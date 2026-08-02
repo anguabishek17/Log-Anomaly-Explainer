@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/reac
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { LoginPage } from './components/auth/LoginPage';
 import { RegisterPage } from './components/auth/RegisterPage';
+import api from './services/api';
 import { LandingPage } from './components/home/LandingPage';
 import { Header } from './components/layout/Header';
 import { Sidebar, NavTab } from './components/layout/Sidebar';
@@ -51,17 +52,15 @@ function MainAppContent() {
   useEffect(() => {
     if (!isAuthenticated) return;
 
-    fetch('/api/incidents')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.incidents) setIncidents(data.incidents);
+    api.get('/incidents')
+      .then((res) => {
+        if (res.data.incidents) setIncidents(res.data.incidents);
       })
       .catch((err) => console.error('Error loading incidents:', err));
 
-    fetch('/api/logs?limit=50')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.logs) setLogs(data.logs);
+    api.get('/logs?limit=50')
+      .then((res) => {
+        if (res.data.logs) setLogs(res.data.logs);
       })
       .catch((err) => console.error('Error loading logs:', err));
   }, [isAuthenticated]);

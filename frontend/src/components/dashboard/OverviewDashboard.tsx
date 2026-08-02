@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo } from 'react';
+import api from '../../services/api';
 import { 
   Activity, 
   AlertTriangle, 
@@ -75,8 +76,8 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onSelectIn
   const fetchDashboardData = () => {
     setIsLoading(true);
     Promise.all([
-      fetch('/api/dashboard/stats').then(res => res.json()),
-      fetch('/api/incidents').then(res => res.json())
+      api.get('/dashboard/stats').then(res => res.data),
+      api.get('/incidents').then(res => res.data)
     ])
       .then(([statsData, incData]) => {
         setStats(statsData);
@@ -143,8 +144,8 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ onSelectIn
 
     setIsGeneratingExplanation(true);
     try {
-      const res = await fetch(`/api/incidents/${inc.id}/explain`, { method: 'POST' });
-      const data = await res.json();
+      const res = await api.post(`/incidents/${inc.id}/explain`);
+      const data = res.data;
       if (data.explanation) {
         setExplanationData(data.explanation);
         // Update local state

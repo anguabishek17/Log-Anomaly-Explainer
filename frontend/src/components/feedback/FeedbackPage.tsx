@@ -1,4 +1,5 @@
 import React from 'react';
+import api from '../../services/api';
 import { ThumbsUp, MessageSquare, Sparkles, User, AlertCircle, RefreshCw } from 'lucide-react';
 import { EngineerFeedback, SystemMetrics } from '../../types';
 import { formatDate } from '../../lib/utils';
@@ -8,19 +9,16 @@ export const FeedbackPage: React.FC = () => {
   const { data: metrics } = useQuery({
     queryKey: ['admin-metrics'],
     queryFn: async () => {
-      const res = await fetch('/api/admin/metrics');
-      if (!res.ok) throw new Error('Failed to fetch metrics');
-      const data = await res.json();
-      return data.systemMetrics as SystemMetrics;
+      const res = await api.get('/admin/metrics');
+      return res.data.systemMetrics as SystemMetrics;
     },
   });
 
   const { data: feedbackList = [], isLoading, isError, error, refetch } = useQuery({
     queryKey: ['feedback'],
     queryFn: async () => {
-      const res = await fetch('/api/incidents');
-      if (!res.ok) throw new Error('Failed to fetch incidents');
-      const data = await res.json();
+      const res = await api.get('/incidents');
+      const data = res.data;
       
       const allFb: EngineerFeedback[] = [];
       if (data.incidents) {

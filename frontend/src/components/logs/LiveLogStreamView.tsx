@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import api from '../../services/api';
 import { 
   Terminal, 
   Pause, 
@@ -34,10 +35,9 @@ export const LiveLogStreamView: React.FC<LiveLogStreamViewProps> = ({ onOpenUplo
 
   // Initial fetch & SSE streaming listener
   useEffect(() => {
-    fetch('/api/logs?limit=80')
-      .then(res => res.json())
-      .then(data => {
-        if (data.logs) setLogs(data.logs);
+    api.get('/logs?limit=80')
+      .then(res => {
+        if (res.data.logs) setLogs(res.data.logs);
       })
       .catch(err => console.error('Error loading initial logs:', err));
 
