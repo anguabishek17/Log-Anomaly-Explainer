@@ -125,7 +125,7 @@ export const KnowledgeBasePage: React.FC = () => {
               <div className="space-y-1.5 text-xs text-slate-300">
                 <div className="text-slate-400 font-medium">Root Cause Summary:</div>
                 <p className="bg-slate-950/80 p-3 rounded-xl border border-slate-800 text-slate-300 leading-relaxed">
-                  {item.rootCauseSummary || item.summary || 'No summary available'}
+                  {(item as any).summary || item.rootCauseSummary || 'No summary available'}
                 </p>
               </div>
 

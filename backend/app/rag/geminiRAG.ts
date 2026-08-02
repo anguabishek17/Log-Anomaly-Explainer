@@ -1,5 +1,5 @@
 import { GoogleGenAI, Type } from '@google/genai';
-import { AnomalyIncident, AIExplanation, RAGMatch } from '../types.js';
+import { AnomalyIncident, AIExplanation, RAGMatch } from '../models/index.js';
 
 const getGeminiClient = () => {
   const apiKey = process.env.GEMINI_API_KEY;

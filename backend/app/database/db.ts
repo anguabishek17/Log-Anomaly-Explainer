@@ -1,5 +1,5 @@
 import pg from 'pg';
-import { AnomalyIncident, LogEntry, RAGMatch, User, SystemMetrics, AnomalyThresholds, EngineerFeedback } from '../types.js';
+import { AnomalyIncident, LogEntry, RAGMatch, User, SystemMetrics, AnomalyThresholds, EngineerFeedback } from '../models/index.js';
 
 const { Pool } = pg;
 
