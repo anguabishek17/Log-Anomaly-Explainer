@@ -21,6 +21,7 @@ Detect • Analyze • Explain • Resolve
 **Log File Anomaly Explainer** is an AI-powered observability platform that transforms raw application logs into meaningful insights. By combining **Machine Learning**, **Retrieval-Augmented Generation (RAG)**, **Vector Search**, and **Google Gemini**, the platform automatically detects anomalies, identifies root causes, retrieves similar historical incidents, and generates actionable remediation recommendations.
 
 Designed for **DevOps**, **Site Reliability Engineering (SRE)**, and **Cloud Infrastructure Teams**, the platform significantly reduces incident investigation time and improves operational efficiency.
+PROTOTYPE LINK: https://log-anomaly-explainer-frontend.vercel.app/
 
 ---
 
